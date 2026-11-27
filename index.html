@@ -8,22 +8,26 @@
 <meta name="description" content="Three motion studies for the Iconec product page: open and close, swipe to dismiss, and full-screen video.">
 <meta property="og:title" content="Iconec · Product page motion">
 <meta property="og:description" content="Open and close, swipe to dismiss, and full-screen video.">
-<meta property="og:image" content="og.png?v=2">
+<meta property="og:image" content="og.png?v=3">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Overused Grotesk";src:url(ov400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Overused Grotesk";src:url(ov500.ttf) format("truetype");font-weight:500;font-display:swap}
 
 :root{--paper:#f5f5f2;--ink:#141a14;--ink2:#50574f;--green:#102c0b}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Overused Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.site>header,figcaption{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-feature-settings:"cv11"}
 ::selection{background:#102c0b;color:#fff}
 .site{max-width:1440px;margin:0 auto;padding:32px 40px 24px}
 .site>header{max-width:640px;margin:0 auto;text-align:center}
-.site h1{margin:0;font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.02em}
-.site>header p{margin:6px 0 0;font-size:15px;line-height:22px;color:var(--ink2);text-wrap:pretty}
-.studies{margin-top:28px;display:flex;justify-content:center;align-items:flex-start;gap:56px}
+.site>header h1{margin:0;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
+.site>header p{margin:0;font-size:14px;line-height:20px;color:var(--ink2);text-wrap:pretty}
+.studies{margin-top:24px;display:flex;justify-content:center;align-items:flex-start;gap:56px}
 .studies figure{width:var(--cw,402px);flex:none}
 figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
 .ph-wrap{width:402px;height:874px;transform-origin:top center;border-radius:62px;box-shadow:0 30px 60px -24px rgba(20,26,20,.28),0 2px 6px rgba(20,26,20,.06)}
@@ -31,11 +35,10 @@ figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:cente
 .ph-wrap::before{content:none}
 .clipw{width:402px;height:874px;border-radius:62px;overflow:hidden;isolation:isolate;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='402' height='874'%3E%3Crect width='402' height='874' rx='62' fill='black'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='402' height='874'%3E%3Crect width='402' height='874' rx='62' fill='black'/%3E%3C/svg%3E")}
 
-figcaption{width:var(--cw,402px);max-width:100%;margin-top:16px}
-figcaption b{display:block;font-size:16px;line-height:22px;font-weight:500;letter-spacing:-.01em}
-figcaption span{display:block;margin-top:2px;font-size:14px;line-height:20px;color:var(--ink2);text-wrap:pretty}
-.site>footer{margin-top:56px;font-size:13px;line-height:18px;color:var(--ink2)}
-@media (max-width:720px){.site{padding:32px 16px 48px}.site>header{text-align:left}.site h1{font-size:26px;line-height:32px}.studies{flex-direction:column;align-items:stretch;gap:48px}.studies figure{width:auto}}
+figcaption{width:var(--cw,402px);max-width:100%;margin-top:14px}
+figcaption b{display:block;font-size:14px;line-height:20px;font-weight:500}
+figcaption span{display:block;font-size:14px;line-height:20px;color:var(--ink2);text-wrap:pretty}
+@media (max-width:720px){.site{padding:32px 16px 48px}.site>header{text-align:left}.studies{flex-direction:column;align-items:stretch;gap:48px}.studies figure{width:auto}}
 
 .ap{--ink:#141a14;--ink2:#50574f;--ink3:#757b74;--line:rgba(20,26,20,.09);--line2:rgba(20,26,20,.18);--green:#102c0b;--fill:#f4f4f1;--slate:#1b1d1c;
 position:relative;width:402px;height:874px;overflow:hidden;border-radius:62px;isolation:isolate;background:#fff;color:var(--ink);
@@ -589,7 +592,7 @@ function fit(){const row=document.querySelector('.studies'),one=getComputedStyle
 const top=row.getBoundingClientRect().top+scrollY,figs=[...document.querySelectorAll('.studies figure')],gap=56;
 // one shared scale so the three phones match: width fit, and (three across) the window height so all three show at once
 let s=one?Math.min(1,row.clientWidth/402):Math.min(1,(row.clientWidth-gap*2)/3/402,
-  ...figs.map(fg=>(innerHeight-top-fg.querySelector('figcaption').offsetHeight-16-28)/874));
+  ...figs.map(fg=>(innerHeight-top-fg.querySelector('figcaption').offsetHeight-14-28)/874));
 s=Math.max(.45,s);
 figs.forEach(fg=>{const w=fg.querySelector('.ph-wrap');fg.style.setProperty('--cw',Math.round(402*s)+'px');
 w.style.transform='scale('+s+')';w.style.marginBottom=(874*(s-1))+'px';w.style.marginLeft=w.style.marginRight=(402*(s-1)/2)+'px';});}
