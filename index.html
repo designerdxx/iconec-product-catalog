@@ -67,6 +67,7 @@ font-family:"Overused Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;font-
 .ib .c{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(20,26,20,.16)}
 .wb{position:absolute;inset-inline:0;top:0;height:102px;background:#fff;box-shadow:0 1px 0 var(--line);z-index:7}
 .wb .ib .c{background:transparent;box-shadow:none}
+.fsA .wb{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 .5px 0 rgba(20,26,20,.12)}
 .wb .tt{position:absolute;left:100px;right:100px;top:54px;height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* photos */
 .ph{position:relative;overflow:hidden;background:var(--slate)}
@@ -929,7 +930,7 @@ box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 2px 10px rgba(0,0,0,.4);z-index:31
 .csm .b2{animation:csL2 9800ms infinite}
 .csm .t0,.csm .t1h{position:absolute;inset:0 0 auto 0;height:102px;z-index:9;pointer-events:none}
 .csm .t0{animation:csTop 9800ms infinite}
-.csm .t1h{opacity:0;animation:csHead 9800ms infinite}
+.csm .t1h>*{opacity:0;animation:csHead 9800ms infinite}
 .csm [data-tap],.csm [data-rel]{transform-origin:50% 50%}
 .csm [data-tap="1"]{animation:csP1 9800ms infinite}
 .csm [data-tap="2"]{animation:csP2 9800ms infinite}
