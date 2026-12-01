@@ -1105,7 +1105,7 @@ html{scroll-behavior:smooth}
 .sub{scroll-margin-top:24px}
 @media (min-width:1200px){
   .site{padding-left:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)));padding-right:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)))}
-  .side{display:block;position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;width:40px;padding:8px 0;font-size:13px;line-height:18px}
+  .side{display:block;position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;width:40px;padding:8px 0;font-size:12px;line-height:16px}
   /* open while hovered, or while a link has keyboard focus; a mouse click doesn't keep it open */
   .side:is(:hover,:has(a:focus-visible),.open){width:240px}
   /* the frosting: under the bars and the labels. Opens ease-out 240ms, closes ease-in 180ms */
@@ -1116,10 +1116,10 @@ html{scroll-behavior:smooth}
     transition:opacity .18s cubic-bezier(.4,0,1,1)}
   .side:is(:hover,:has(a:focus-visible),.open)::after{opacity:1;transition:opacity .24s cubic-bezier(.2,.7,.2,1)}
   .side ul{list-style:none;margin:0;padding:0}
-  .side a{position:relative;display:block;height:24px;line-height:24px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+  .side a{position:relative;display:block;height:22px;line-height:22px;color:var(--ink2);text-decoration:none;white-space:nowrap}
   .side li{position:relative}
   /* the bar (stays); grows a little on hover */
-  .side a::before{content:"";position:absolute;z-index:2;left:0;top:11px;width:14px;height:2px;border-radius:1px;background:rgba(20,26,20,.2);
+  .side a::before{content:"";position:absolute;z-index:2;left:0;top:10px;width:14px;height:2px;border-radius:1px;background:rgba(20,26,20,.2);
     transform-origin:0 50%;transition:background-color .2s cubic-bezier(.2,.7,.2,1),transform .2s cubic-bezier(.2,.7,.2,1)}
   .side a.on::before{background:var(--ink)}
   .side a:hover::before{transform:scaleX(1.43);background:var(--ink)}
