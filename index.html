@@ -1107,7 +1107,9 @@ html{scroll-behavior:smooth}
   .site{padding-left:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)));padding-right:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)))}
   /* A column of 6px rows. Nothing expands: hovering a row lengthens its bar and shows only its label,
      and the bars either side lengthen less (a cascade: 24 / 18 / 14 / 10px), reaching neighbours 15ms per step later. */
-  .side{display:block;position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;width:44px;padding:8px 0;font-size:12px;line-height:16px;
+  /* the hover zone is much bigger than the bars: from the window edge to 72px in (where the content starts), 32px above and below.
+     JS picks the bar nearest the pointer (li.hov), so you never have to land on a 6px row. */
+  .side{display:block;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:50;width:72px;padding:32px 0 32px 20px;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:16px;
     --out:cubic-bezier(.2,.7,.2,1);--in:cubic-bezier(.4,0,1,1)}
   .side ul{list-style:none;margin:0;padding:0}
   .side li{position:relative}
@@ -1117,20 +1119,20 @@ html{scroll-behavior:smooth}
     transform-origin:0 50%;transform:scaleX(var(--s,.42));transition:transform .14s var(--in),background-color .14s var(--in)}
   .side a.on{--s:.58}
   .side a.on::before{background:var(--ink)}
-  .side li:hover>a,.side a:focus-visible{--s:1}
-  .side li:hover+li>a,.side li:has(+li:hover)>a{--s:.75}
-  .side li:hover+li+li>a,.side li:has(+li+li:hover)>a{--s:.58}
-  .side li:hover>a::before,.side a:focus-visible::before{background:var(--ink);transition:transform .18s var(--out),background-color .18s var(--out)}
-  .side li:hover+li>a::before,.side li:has(+li:hover)>a::before{background:rgba(20,26,20,.42);transition:transform .18s var(--out) 15ms,background-color .18s var(--out) 15ms}
-  .side li:hover+li+li>a::before,.side li:has(+li+li:hover)>a::before{transition:transform .18s var(--out) 30ms,background-color .18s var(--out) 30ms}
+  .side li.hov>a,.side a:focus-visible{--s:1}
+  .side li.hov+li>a,.side li:has(+li.hov)>a{--s:.75}
+  .side li.hov+li+li>a,.side li:has(+li+li.hov)>a{--s:.58}
+  .side li.hov>a::before,.side a:focus-visible::before{background:var(--ink);transition:transform .18s var(--out),background-color .18s var(--out)}
+  .side li.hov+li>a::before,.side li:has(+li.hov)>a::before{background:rgba(20,26,20,.42);transition:transform .18s var(--out) 15ms,background-color .18s var(--out) 15ms}
+  .side li.hov+li+li>a::before,.side li:has(+li+li.hov)>a::before{transition:transform .18s var(--out) 30ms,background-color .18s var(--out) 30ms}
   /* the label: only the hovered row's, floating on a soft frosted fade */
   .side a span{position:absolute;left:30px;top:50%;padding:3px 18px 3px 6px;border-radius:4px;color:var(--ink);pointer-events:none;
     background:linear-gradient(90deg,rgba(255,255,255,.9) 70%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     opacity:0;transform:translate(-4px,-50%);filter:blur(2px);transform-origin:6px 50%;
     transition:opacity .09s var(--in),transform .09s var(--in),filter .09s var(--in)}
-  .side li:hover>a span,.side a:focus-visible span{opacity:1;transform:translate(0,-50%);filter:none;
+  .side li.hov>a span,.side a:focus-visible span{opacity:1;transform:translate(0,-50%);filter:none;
     transition:opacity .14s var(--out),transform .18s var(--out),filter .14s var(--out)}
-  .side li:hover>a:active span{transform:translate(0,-50%) scale(.98);transition-duration:.08s}
+  .side.press li.hov>a span{transform:translate(0,-50%) scale(.98);transition-duration:.08s}
   .side a.on span{font-weight:500}
   .side a:focus-visible span{outline:2px solid var(--ink);outline-offset:1px}
 }
@@ -1175,6 +1177,7 @@ addEventListener('resize',fitCat);fitCat();document.fonts.ready.then(fitCat);
 (()=>{const links=[...document.querySelectorAll('.side a[href^="#"]')].filter(a=>a.getAttribute('href')!=='#top');
 const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
 function mark(){let k=0;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
+{const sd=document.querySelector('.side');if(sd){const L=[...sd.querySelectorAll('li')];let cur=-1;const pick=y=>{const r0=L[0].getBoundingClientRect(),h=r0.height||6;return Math.max(0,Math.min(L.length-1,Math.floor((y-r0.top)/h)));};const set=i=>{if(i===cur)return;if(cur>=0)L[cur].classList.remove('hov');cur=i;if(i>=0)L[i].classList.add('hov');};sd.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')set(pick(e.clientY));});sd.addEventListener('pointerleave',()=>{set(-1);sd.classList.remove('press');});sd.addEventListener('pointerdown',()=>sd.classList.add('press'));addEventListener('pointerup',()=>sd.classList.remove('press'));sd.addEventListener('click',e=>{if(e.target.closest('a'))return;const i=cur>=0?cur:pick(e.clientY);L[i].querySelector('a').click();});}}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(e.detail)a.blur();
 el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}));})();
