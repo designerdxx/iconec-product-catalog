@@ -1116,28 +1116,36 @@ html{scroll-behavior:smooth}
     transition:opacity .18s cubic-bezier(.4,0,1,1)}
   .side:is(:hover,:has(a:focus-visible),.open)::after{opacity:1;transition:opacity .24s cubic-bezier(.2,.7,.2,1)}
   .side ul{list-style:none;margin:0;padding:0}
-  /* collapsed: bars sit 8px apart; open: rows 22px, opening ease-out 240ms, closing ease-in 180ms */
-  .side a{position:relative;display:block;height:8px;line-height:22px;color:var(--ink2);text-decoration:none;white-space:nowrap;
-    transition:height .18s cubic-bezier(.4,0,1,1)}
-  .side:is(:hover,:has(a:focus-visible),.open) a{height:22px;transition:height .24s cubic-bezier(.2,.7,.2,1)}
+  /* Collapsed: bars stack 6px apart, the current one longer.
+     Open: rows ripple out from the current bar (12ms a step) on a light spring, labels follow
+     sliding in from the bar and un-blurring. Close: everything at once, ease-in, 180ms. */
+  .side{--spring:linear(0,.22 6%,.6 14%,.9 23%,1.03 32%,1.045 40%,1.02 55%,1.002 72%,1);--out:cubic-bezier(.2,.7,.2,1);--in:cubic-bezier(.4,0,1,1)}
+  .side a{position:relative;display:block;height:6px;line-height:22px;color:var(--ink2);text-decoration:none;white-space:nowrap;
+    transition:height .18s var(--in)}
+  .side:is(:hover,:has(a:focus-visible),.open) a{height:22px;transition:height .3s var(--spring)}
   .side li{position:relative}
-  /* the bar (stays); grows a little on hover */
+  /* the bar (stays): 10px when collapsed, 14px open, 20px on hover */
   .side a::before{content:"";position:absolute;z-index:2;left:0;top:calc(50% - 1px);width:14px;height:2px;border-radius:1px;background:rgba(20,26,20,.2);
-    transform-origin:0 50%;transition:background-color .2s cubic-bezier(.2,.7,.2,1),transform .2s cubic-bezier(.2,.7,.2,1)}
-  .side a.on::before{background:var(--ink)}
-  .side a:hover::before{transform:scaleX(1.43);background:var(--ink)}
-  /* the label (floats in beside the bars); grows a little on hover, gives on press */
-  .side a span{position:relative;z-index:2;display:inline-block;padding-left:26px;opacity:0;transform:translateX(-6px);pointer-events:none;
-    transform-origin:26px 50%;transition:opacity .18s cubic-bezier(.4,0,1,1),transform .18s cubic-bezier(.4,0,1,1)}
-  .side:is(:hover,:has(a:focus-visible),.open) a span{opacity:1;transform:none;pointer-events:auto;
-    transition:opacity .24s cubic-bezier(.2,.7,.2,1),transform .2s cubic-bezier(.2,.7,.2,1)}
-  .side:is(:hover,:has(a:focus-visible),.open) a:hover span{transform:scale(1.04)}
-  .side:is(:hover,:has(a:focus-visible),.open) a:active span{transform:scale(.98);transition-duration:.1s}
+    transform-origin:0 50%;transform:scaleX(.72);transition:background-color .18s var(--in),transform .18s var(--in)}
+  .side a.on::before{background:var(--ink);transform:none}
+  .side:is(:hover,:has(a:focus-visible),.open) a::before{transform:none;transition:background-color .2s var(--out),transform .3s var(--spring)}
+  .side:is(:hover,:has(a:focus-visible),.open) a:hover::before{transform:scaleX(1.43);background:var(--ink);transition-duration:.2s;transition-delay:0s}
+  /* the label: slides out from the bar and un-blurs; grows a little on hover, gives on press */
+  .side a span{position:relative;z-index:2;display:inline-block;padding-left:26px;opacity:0;transform:translateX(-10px);filter:blur(3px);pointer-events:none;
+    transform-origin:26px 50%;transition:opacity .14s var(--in),transform .18s var(--in),filter .14s var(--in)}
+  .side:is(:hover,:has(a:focus-visible),.open) a span{opacity:1;transform:none;filter:none;pointer-events:auto;
+    transition:opacity .22s var(--out),transform .3s var(--spring),filter .22s var(--out)}
+  .side:is(:hover,:has(a:focus-visible),.open) a:hover span{transform:scale(1.04);transition-duration:.2s;transition-delay:0s}
+  .side:is(:hover,:has(a:focus-visible),.open) a:active span{transform:scale(.98);transition-duration:.1s;transition-delay:0s}
+  /* the ripple: delays only while opening (JS adds .opening for 400ms), so hovers stay instant */
+  .side.opening:is(:hover,:has(a:focus-visible),.open) a{transition-delay:calc(var(--d,0) * 12ms)}
+  .side.opening:is(:hover,:has(a:focus-visible),.open) a::before{transition-delay:calc(var(--d,0) * 12ms)}
+  .side.opening:is(:hover,:has(a:focus-visible),.open) a span{transition-delay:calc(var(--d,0) * 12ms + 30ms)}
   .side a:hover{color:var(--ink)}
   .side a.on{color:var(--ink);font-weight:500}
   .side a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
 }
-@media (min-width:1200px) and (prefers-reduced-motion:reduce){.side::after,.side a,.side a::before,.side a span{transition:none!important}}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){.side::after,.side a,.side a::before,.side a span{transition:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -1177,7 +1185,8 @@ addEventListener('resize',fitCat);fitCat();document.fonts.ready.then(fitCat);
 // sidebar: smooth jump, and mark the section in view (the last one whose top has passed 40% of the window)
 (()=>{const links=[...document.querySelectorAll('.side a[href^="#"]')].filter(a=>a.getAttribute('href')!=='#top');
 const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
-function mark(){let k=0;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
+function mark(){let k=0;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i;});links.forEach((a,i)=>{a.classList.toggle('on',i===k);a.style.setProperty('--d',Math.abs(i-k));})}
+{const sd=document.querySelector('.side');let t;if(sd)sd.addEventListener('mouseenter',()=>{sd.classList.add('opening');clearTimeout(t);t=setTimeout(()=>sd.classList.remove('opening'),400);});}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(e.detail)a.blur();
 el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}));})();
