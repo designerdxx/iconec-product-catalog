@@ -1106,26 +1106,30 @@ html{scroll-behavior:smooth}
 @media (min-width:1200px){
   .site{padding-left:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)));padding-right:max(40px,calc(72px - max(0px,(100vw - 1440px)/2)))}
   .side{display:block;position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:50;width:40px;padding:8px 0;font-size:13px;line-height:18px}
-  .side:is(:hover,:focus-within,.open){width:240px}
-  /* the frosting: under the bars and the labels */
+  /* open while hovered, or while a link has keyboard focus; a mouse click doesn't keep it open */
+  .side:is(:hover,:has(a:focus-visible),.open){width:240px}
+  /* the frosting: under the bars and the labels. Opens ease-out 240ms, closes ease-in 180ms */
   .side::after{content:"";position:absolute;z-index:1;left:-20px;top:-24px;bottom:-24px;width:260px;pointer-events:none;opacity:0;
     background:linear-gradient(90deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.78) 55%,rgba(255,255,255,0) 100%);
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
     -webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent);
-    transition:opacity .32s cubic-bezier(.2,.7,.2,1)}
-  .side:is(:hover,:focus-within,.open)::after{opacity:1}
+    transition:opacity .18s cubic-bezier(.4,0,1,1)}
+  .side:is(:hover,:has(a:focus-visible),.open)::after{opacity:1;transition:opacity .24s cubic-bezier(.2,.7,.2,1)}
   .side ul{list-style:none;margin:0;padding:0}
-    .side a{display:block;height:24px;line-height:24px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+  .side a{position:relative;display:block;height:24px;line-height:24px;color:var(--ink2);text-decoration:none;white-space:nowrap}
   .side li{position:relative}
-  .side a{position:relative}
-  /* the bar (stays) */
+  /* the bar (stays); grows a little on hover */
   .side a::before{content:"";position:absolute;z-index:2;left:0;top:11px;width:14px;height:2px;border-radius:1px;background:rgba(20,26,20,.2);
-    transition:background-color .32s cubic-bezier(.2,.7,.2,1)}
+    transform-origin:0 50%;transition:background-color .2s cubic-bezier(.2,.7,.2,1),transform .2s cubic-bezier(.2,.7,.2,1)}
   .side a.on::before{background:var(--ink)}
-  /* the label (floats in beside the bars) */
+  .side a:hover::before{transform:scaleX(1.43);background:var(--ink)}
+  /* the label (floats in beside the bars); grows a little on hover, gives on press */
   .side a span{position:relative;z-index:2;display:inline-block;padding-left:26px;opacity:0;transform:translateX(-6px);pointer-events:none;
-    transition:opacity .32s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1)}
-  .side:is(:hover,:focus-within,.open) a span{opacity:1;transform:none;pointer-events:auto}
+    transform-origin:26px 50%;transition:opacity .18s cubic-bezier(.4,0,1,1),transform .18s cubic-bezier(.4,0,1,1)}
+  .side:is(:hover,:has(a:focus-visible),.open) a span{opacity:1;transform:none;pointer-events:auto;
+    transition:opacity .24s cubic-bezier(.2,.7,.2,1),transform .2s cubic-bezier(.2,.7,.2,1)}
+  .side:is(:hover,:has(a:focus-visible),.open) a:hover span{transform:scale(1.04)}
+  .side:is(:hover,:has(a:focus-visible),.open) a:active span{transform:scale(.98);transition-duration:.1s}
   .side a:hover{color:var(--ink)}
   .side a.on{color:var(--ink);font-weight:500}
   .side a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
@@ -1172,7 +1176,7 @@ addEventListener('resize',fitCat);fitCat();document.fonts.ready.then(fitCat);
 const targets=links.map(a=>document.querySelector(a.getAttribute('href')));
 function mark(){let k=0;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
-document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();
+document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(e.detail)a.blur();
 el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}));})();
 </script></body>
 </html>
