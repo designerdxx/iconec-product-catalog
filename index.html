@@ -1118,13 +1118,14 @@ html{scroll-behavior:smooth}
   .side a::before{content:"";position:absolute;left:0;top:2px;width:24px;height:2px;border-radius:1px;background:rgba(20,26,20,.2);
     transform-origin:0 50%;transform:scaleX(var(--s,.42));transition:transform .14s var(--in),background-color .14s var(--in)}
   .side a.on{--s:.58}
-  .side a.on::before{background:var(--ink)}
+  .side a.on::before{background:#007aff}
   .side li.hov>a,.side a:focus-visible{--s:1}
   .side li.hov+li>a,.side li:has(+li.hov)>a{--s:.75}
   .side li.hov+li+li>a,.side li:has(+li+li.hov)>a{--s:.58}
   .side li.hov>a::before,.side a:focus-visible::before{background:var(--ink);transition:transform .18s var(--out),background-color .18s var(--out)}
   .side li.hov+li>a::before,.side li:has(+li.hov)>a::before{background:rgba(20,26,20,.42);transition:transform .18s var(--out) 15ms,background-color .18s var(--out) 15ms}
   .side li.hov+li+li>a::before,.side li:has(+li+li.hov)>a::before{transition:transform .18s var(--out) 30ms,background-color .18s var(--out) 30ms}
+  .side li.hov>a.on::before,.side a.on:focus-visible::before{background:#007aff}
   /* the label: only the hovered row's, floating on a soft frosted fade */
   .side a span{position:absolute;left:44px;top:50%;padding:3px 18px 3px 6px;border-radius:4px;color:var(--ink);pointer-events:none;
     background:linear-gradient(90deg,rgba(255,255,255,.9) 70%,rgba(255,255,255,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
