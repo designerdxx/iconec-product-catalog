@@ -544,33 +544,33 @@ box-shadow:inset 0 0 0 .5px var(--frost-edge)}
 .cat .smi .mi:nth-child(3){animation-delay:40ms}
 .cat .smi .mi:nth-child(4){animation-delay:60ms}
 .cat .smi .mi:nth-child(5){animation-delay:80ms}
-@keyframes smPressA{0%,14%{opacity:0;animation-timing-function:var(--out)}15.4%,17%{opacity:1}17.01%,100%{opacity:0}}
-@keyframes smPressB{0%,60%{opacity:0;animation-timing-function:var(--out)}61.4%,63%{opacity:1;animation-timing-function:var(--in)}64.5%,100%{opacity:0}}
+@keyframes smPressA{0%,14%{opacity:0;animation-timing-function:cubic-bezier(.2,.8,.2,1)}15.4%,17%{opacity:1}17.01%,100%{opacity:0}}
+@keyframes smPressB{0%,60%{opacity:0;animation-timing-function:cubic-bezier(.2,.8,.2,1)}61.4%,63%{opacity:1;animation-timing-function:cubic-bezier(.4,0,1,1)}64.5%,100%{opacity:0}}
 @keyframes smCard{
   0%,16.99%{opacity:0;height:var(--rh,52px)}
-  17%{opacity:1;height:var(--rh,52px);box-shadow:0 0 0 rgba(0,0,0,0),0 0 0 .5px rgba(0,0,0,0);animation-timing-function:var(--spr)}
-  22.4%,63%{opacity:1;height:var(--fh,279px);box-shadow:0 12px 40px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);animation-timing-function:var(--in)}
+  17%{opacity:1;height:var(--rh,52px);box-shadow:0 0 0 rgba(0,0,0,0),0 0 0 .5px rgba(0,0,0,0);animation-timing-function:linear(0,.25 7%,.63 15%,.88 24%,1.01 33%,1.022 41%,1.008 56%,1)}
+  22.4%,63%{opacity:1;height:var(--fh,279px);box-shadow:0 12px 40px rgba(0,0,0,.16),0 0 0 .5px rgba(0,0,0,.06);animation-timing-function:cubic-bezier(.4,0,1,1)}
   66.6%{opacity:1;height:var(--rh,52px);box-shadow:0 0 0 rgba(0,0,0,0),0 0 0 .5px rgba(0,0,0,0)}
   66.61%,100%{opacity:0;height:var(--rh,52px)}}
 @keyframes smChev{
-  0%,17%{transform:rotate(-90deg);animation-timing-function:var(--spr)}
-  22.4%,63%{transform:rotate(0deg);animation-timing-function:var(--in)}
+  0%,17%{transform:rotate(-90deg);animation-timing-function:linear(0,.25 7%,.63 15%,.88 24%,1.01 33%,1.022 41%,1.008 56%,1)}
+  22.4%,63%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.4,0,1,1)}
   66.6%,100%{transform:rotate(-90deg)}}
 @keyframes smTitle{
-  0%,17%{transform:none;animation-timing-function:var(--spr)}
-  22.4%,63%{transform:translateY(9px);animation-timing-function:var(--in)}
+  0%,17%{transform:none;animation-timing-function:linear(0,.25 7%,.63 15%,.88 24%,1.01 33%,1.022 41%,1.008 56%,1)}
+  22.4%,63%{transform:translateY(9px);animation-timing-function:cubic-bezier(.4,0,1,1)}
   66.6%,100%{transform:none}}
 @keyframes smSub{
-  0%,17%{opacity:1;animation-timing-function:var(--in)}
-  18.8%,64%{opacity:0;animation-timing-function:var(--out)}
+  0%,17%{opacity:1;animation-timing-function:cubic-bezier(.4,0,1,1)}
+  18.8%,64%{opacity:0;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   66.6%,100%{opacity:1}}
 @keyframes smItem{
-  0%,18%{opacity:0;transform:translateY(-6px);animation-timing-function:var(--out)}
-  21.6%,63%{opacity:1;transform:none;animation-timing-function:var(--in)}
+  0%,18%{opacity:0;transform:translateY(-6px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  21.6%,63%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}
   64.8%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes smDim{
-  0%,17%{opacity:1;animation-timing-function:var(--out)}
-  21.6%,63%{opacity:.45;animation-timing-function:var(--out)}
+  0%,17%{opacity:1;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  21.6%,63%{opacity:.45;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   66.6%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cat .mi.jt::before,.cat .mn>:not(.smw),.cat .smc,.cat .smh::before,.cat .smh .mlb,.cat .smh .ms,.cat .smh .mc svg,.cat .smhr,.cat .smi .mi{animation:none}}
 </style>
