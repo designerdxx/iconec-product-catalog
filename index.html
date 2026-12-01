@@ -1138,6 +1138,15 @@ html{scroll-behavior:smooth}
   .side a:focus-visible span{outline:2px solid var(--ink);outline-offset:1px}
 }
 @media (min-width:1200px) and (prefers-reduced-motion:reduce){.side a::before,.side a span{transition:none!important;filter:none!important}}
+
+/* Spotlight: in a row with a pick, only the pick plays. The others rest, still and faded, until hovered or focused,
+   then wake and play. Fade in 240ms ease-out, out 200ms ease-in. Pointer devices only; touch keeps every phone as is. */
+@media (hover:hover){
+  .cf.rest .ph-wrap,.cf.rest figcaption{transition:opacity .2s cubic-bezier(.4,0,1,1),filter .2s cubic-bezier(.4,0,1,1)}
+  .cf.rest:not(.awake) .ph-wrap{opacity:.42;filter:saturate(.4)}
+  .cf.rest:not(.awake) figcaption{opacity:.6}
+  .cf.rest.awake .ph-wrap,.cf.rest.awake figcaption{transition-duration:.24s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+}
 </style>
 </head>
 <body>
@@ -1182,5 +1191,19 @@ function mark(){let k=0;targets.forEach((el,i)=>{if(el&&el.getBoundingClientRect
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();if(e.detail)a.blur();
 el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}));})();
+</script><script>
+// Spotlight: rest the non-picks in any row that has a pick; wake one on hover/focus.
+(()=>{if(!matchMedia('(hover:hover)').matches)return;
+const anims=f=>{try{return f.contentDocument?f.contentDocument.getAnimations():[]}catch(e){return[]}};
+const rest=fig=>{const f=fig.querySelector('iframe');anims(f).forEach(a=>{a.pause();a.currentTime=0;});};
+const wake=fig=>{const f=fig.querySelector('iframe');anims(f).forEach(a=>{a.currentTime=0;a.play();});};
+document.querySelectorAll('.catgrid').forEach(g=>{if(!g.querySelector('.pick'))return;
+  g.querySelectorAll('.cf').forEach(fig=>{if(fig.querySelector('.pick'))return;fig.classList.add('rest');
+    const f=fig.querySelector('iframe');
+    const settle=()=>{if(!fig.classList.contains('awake'))rest(fig);};
+    if(f){f.addEventListener('load',()=>setTimeout(settle,60));setTimeout(settle,300);}
+    const on=()=>{fig.classList.add('awake');wake(fig);}, off=()=>{fig.classList.remove('awake');rest(fig);};
+    fig.addEventListener('mouseenter',on);fig.addEventListener('mouseleave',off);
+    fig.addEventListener('focusin',on);fig.addEventListener('focusout',off);});});})();
 </script></body>
 </html>
